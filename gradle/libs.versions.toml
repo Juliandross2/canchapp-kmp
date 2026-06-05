@@ -57,6 +57,7 @@ sqldelight-sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", versi
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "play-services-location" }
 mapbox-maps-android = { module = "com.mapbox.maps:android", version.ref = "mapbox-maps" }
 mapbox-maps-compose = { module = "com.mapbox.extension:maps-compose", version.ref = "mapbox-maps" }
+mapbox-common = { module = "com.mapbox.common:common", version = "24.20.2" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
