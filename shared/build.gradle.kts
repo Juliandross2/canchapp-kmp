@@ -40,6 +40,7 @@ kotlin {
             implementation(libs.play.services.location)
             implementation(libs.mapbox.maps.android)
             implementation(libs.mapbox.maps.compose)
+            implementation(libs.androidx.activity.compose)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)

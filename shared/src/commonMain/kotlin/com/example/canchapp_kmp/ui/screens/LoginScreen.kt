@@ -42,12 +42,15 @@ fun LoginScreen(
     var passwordVisible by remember { mutableStateOf(false) }
 
     val isLoading    = loginState is Resource.Loading
-    val isSuccess    = loginState is Resource.Success
+    val successResp  = (loginState as? Resource.Success)?.data
+    val isSuccess    = successResp?.success == true && successResp.data?.user != null
     val errorMessage = (loginState as? Resource.Error)?.message
+        ?: successResp?.takeIf { !it.success }?.message
 
     LaunchedEffect(loginState) {
-        if (loginState is Resource.Success) {
-            val user = (loginState as Resource.Success).data.data?.user
+        val resp = (loginState as? Resource.Success)?.data
+        if (resp?.success == true) {
+            val user = resp.data?.user
             delay(1200)
             if (user != null) onLoginSuccess(user)
         }

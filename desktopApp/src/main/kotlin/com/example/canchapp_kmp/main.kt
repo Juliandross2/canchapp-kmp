@@ -11,7 +11,7 @@ fun main() = application {
         title = "CanchApp",
     ) {
         App(
-            platformContext = PlatformContext(),
+            platformContext = PlatformContext.Default,
             driverFactory   = DatabaseDriverFactory()
         )
     }

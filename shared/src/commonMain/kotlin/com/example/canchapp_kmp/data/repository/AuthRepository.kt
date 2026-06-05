@@ -1,11 +1,13 @@
 package com.example.canchapp_kmp.data.repository
 
+import com.example.canchapp_kmp.data.models.ApiError
 import com.example.canchapp_kmp.data.models.LoginRequest
 import com.example.canchapp_kmp.data.models.LoginResponse
 import com.example.canchapp_kmp.data.models.RegisterRequest
 import com.example.canchapp_kmp.data.models.RegisterResponse
 import com.example.canchapp_kmp.data.network.ApiService
 import com.example.canchapp_kmp.util.Resource
+import io.ktor.client.call.body
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
 import kotlinx.coroutines.CancellationException
@@ -43,8 +45,15 @@ class AuthRepository(private val api: ApiService = ApiService()) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: ClientRequestException) {
-            val body = e.response.status
-            Resource.Error("Error ${body.value}: verifica tus datos")
+            val status = e.response.status.value
+            val apiMsg = runCatching { e.response.body<ApiError>().message }.getOrNull()
+            val fieldMsg = runCatching {
+                e.response.body<ApiError>().details?.entries?.joinToString(" • ") { (k, v) ->
+                    "${fieldLabels[k] ?: k}: ${v.joinToString()}"
+                }
+            }.getOrNull()
+            Resource.Error(listOfNotNull(apiMsg, fieldMsg).joinToString(" — ")
+                .ifBlank { "Error $status: verifica tus datos" })
         } catch (e: ServerResponseException) {
             Resource.Error("Error interno del servidor, intenta más tarde")
         } catch (e: Exception) {
